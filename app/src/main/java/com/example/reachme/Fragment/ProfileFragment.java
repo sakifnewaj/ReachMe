@@ -70,7 +70,6 @@ public class ProfileFragment extends Fragment {
                 .addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                list.clear();
                 if (snapshot.exists()){
                     User user = snapshot.getValue(User.class);
                     Picasso.get()
@@ -112,6 +111,7 @@ public class ProfileFragment extends Fragment {
                 .child("followers").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                list.clear();
                 for (DataSnapshot dataSnapshot : snapshot.getChildren()){
                     Follow follow = dataSnapshot.getValue(Follow.class);
                     list.add(follow);
@@ -152,7 +152,7 @@ public class ProfileFragment extends Fragment {
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == 11){
+        if (requestCode == 11 && data != null){
             if (data.getData()!= null){
                 Uri uri = data.getData();
                 binding.coverPhoto.setImageURI(uri);
@@ -174,7 +174,7 @@ public class ProfileFragment extends Fragment {
                 });
 
             }
-        }else{
+        } else if (requestCode == 22 && data != null) {
             if (data.getData()!= null){
                 Uri uri = data.getData();
                 binding.profileImage.setImageURI(uri);
